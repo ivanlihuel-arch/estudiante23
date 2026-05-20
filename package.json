@@ -1,0 +1,16 @@
+{
+  "name": "best-server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "server": "json-server --watch db.json --port 4000"
+  },
+  "dependencies": {
+    "json-server": "^0.17.3"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

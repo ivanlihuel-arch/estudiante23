@@ -1,0 +1,287 @@
+:root {
+    --primary: #4361ee;
+    --primary-hover: #3a56d4;
+    --success: #4cc9f0;
+    --danger: #ff4d6d;
+    --warning: #ffb703;
+    --dark: #212529;
+    --gray: #6c757d;
+    --light: #f8f9fa;
+    --white: #ffffff;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --radius: 12px;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #f1f5f9;
+    color: var(--dark);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+h1 { 
+    text-align: center; 
+    color: var(--dark); 
+    font-weight: 800;
+    margin-bottom: 30px;
+    letter-spacing: -0.025em;
+}
+
+.form-section, .table-section {
+    background: var(--white);
+    padding: 24px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+}
+
+form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    align-items: end;
+}
+
+.form-group { display: flex; flex-direction: column; }
+.form-group.check { 
+    flex-direction: row; 
+    gap: 10px; 
+    align-items: center; 
+    height: 45px; 
+    background: var(--light);
+    padding: 0 15px;
+    border-radius: 8px;
+}
+
+label { font-weight: 600; margin-bottom: 8px; font-size: 0.875rem; color: var(--gray); }
+
+input { 
+    padding: 10px 14px; 
+    border: 1px solid #e2e8f0; 
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+}
+
+button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: white;
+    background-color: var(--primary);
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+button:hover { background-color: var(--primary-hover); }
+button:active { transform: scale(0.98); }
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#btn-cancelar { background-color: #95a5a6; }
+.btn-edit { background-color: var(--warning); color: white; margin-right: 5px; }
+.btn-delete { background-color: var(--danger); }
+
+/* Filtro de Búsqueda */
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.list-header h2 { margin: 0; }
+
+.search-container { 
+    flex: 1; 
+    min-width: 250px; 
+    max-width: 600px; 
+    display: flex; 
+    gap: 10px; 
+    align-items: center; 
+}
+
+.search-container input {
+    flex: 1;
+    padding: 10px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 25px; /* Estilo redondeado moderno */
+    font-size: 0.9rem;
+    background-color: var(--white);
+}
+
+.btn-export {
+    background-color: #27ae60;
+    white-space: nowrap;
+}
+.btn-export:hover { background-color: #219150; }
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background-color: var(--white);
+}
+
+th, td {
+    border: 1px solid #000000;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #e2e8f0;
+    font-weight: 700;
+}
+
+/* Filas alternas (Zebra striping) para mejorar la lectura */
+tbody tr:nth-child(even) {
+    background-color: #f9fafb;
+}
+
+/* Efecto hover para resaltar la fila que el usuario está consultando */
+tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+/* Centrar texto en columnas específicas: Edad (3), Comisión (4) y Estado (5) */
+th:nth-child(3), td:nth-child(3),
+th:nth-child(4), td:nth-child(4),
+th:nth-child(5), td:nth-child(5) {
+    text-align: center;
+}
+
+/* Centrar columna de Acciones (6) y su contenido flex */
+th:nth-child(6) { text-align: center; }
+.actions-cell { 
+    justify-content: center; 
+}
+
+.user-info { display: flex; gap: 10px; align-items: center; }
+.avatar-small {
+    width: 32px;
+    height: 32px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: inline-block; /* Asegura que el centrado funcione correctamente */
+}
+.badge.active { background: #dcfce7; color: #166534; }
+.badge.inactive { background: #fee2e2; color: #991b1b; }
+
+.actions-cell { display: flex; gap: 8px; }
+.btn-edit-small, .btn-delete-small {
+    padding: 6px;
+    background: none;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.2s, color 0.2s;
+}
+.btn-edit-small:hover { background: #fef9c3; }
+.btn-delete-small:hover { background: #fee2e2; }
+
+.avatar {
+    width: 45px;
+    height: 45px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.card-header h3 { margin: 0; font-size: 1.1rem; }
+.email { margin: 0; font-size: 0.85rem; color: var(--gray); }
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+.badge.active { background: #dcfce7; color: #166534; }
+.badge.inactive { background: #fee2e2; color: #991b1b; }
+
+.card-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 15px 0;
+    border-top: 1px solid #f1f5f9;
+    border-bottom: 1px solid #f1f5f9;
+    margin-bottom: 15px;
+}
+
+.info-item span { display: block; font-size: 0.75rem; color: var(--gray); text-transform: uppercase; }
+
+.card-footer { display: flex; gap: 10px; }
+.card-footer button { flex: 1; padding: 8px; font-size: 0.85rem; }
+
+/* Alertas */
+.alert { padding: 12px; border-radius: 4px; margin-bottom: 15px; text-align: center; font-weight: bold; }
+.alert.success { background-color: #d4edda; color: #155724; }
+.alert.error { background-color: #f8d7da; color: #721c24; }
+.hidden { display: none !important; }
+
+/* Indicador de Carga */
+.text-center {
+    text-align: center;
+}
+
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(67, 97, 238, 0.2);
+    border-radius: 50%;
+    border-top-color: var(--primary);
+    animation: spin 0.8s linear infinite;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración de Alumnos</title>
+    <link rel="stylesheet" href="sytle.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Panel de Alumnos - Comisión A</h1>
+
+        <section class="form-section">
+            <h2 id="form-title">Agregar Nuevo Alumno</h2>
+            <form id="alumno-form">
+                <input type="hidden" id="alumno-id">
+                
+                <div class="form-group">
+                    <label for="nombre">Nombre *</label>
+                    <input type="text" id="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="apellido">Apellido *</label>
+                    <input type="text" id="apellido" required>
+                </div>
+                <div class="form-group">
+                    <label for="edad">Edad</label>
+                    <input type="number" id="edad">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="comision">Comisión</label>
+                    <input type="text" id="comision" value="A">
+                </div>
+                <div class="form-group check">
+                    <label for="activo">Activo</label>
+                    <input type="checkbox" id="activo" checked>
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="submit" id="btn-guardar">Aceptar</button>
+                    <button type="button" id="btn-cancelar" class="hidden">Cancelar</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="list-section">
+            <div class="list-header">
+                <h2>Listado de Alumnos</h2>
+                <div class="search-container">
+                    <input type="text" id="buscar-alumno" placeholder="🔍 Buscar por nombre o apellido...">
+                    <button type="button" id="btn-exportar" class="btn-export">📊 Exportar CSV</button>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Alumno</th>
+                            <th>Email</th>
+                            <th>Edad</th>
+                            <th>Comisión</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-alumnos">
+                        <!-- Las filas se cargarán dinámicamente aquí -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+</section>
+</div>
+
+<!-- Librería para alertas profesionales -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- Tu lógica de frontend -->
+<script src="index.js"></script>
+</body>
+</html>
+
+  
